@@ -1,118 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>One Question 💖</title>
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      background: linear-gradient(135deg, #ffe6f0, #fff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Segoe UI', sans-serif;
-    }
+<meta charset="UTF-8">
+<title>One Question 💖</title>
 
-    .card {
-      background: white;
-      padding: 40px 30px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-      text-align: center;
-      width: 320px;
-    }
-
-    h1 {
-      font-size: 22px;
-      margin-bottom: 30px;
-      color: #333;
-    }
-
-    .buttons {
-      position: relative;
-      height: 120px;
-    }
-
-    button {
-      padding: 12px 24px;
-      font-size: 16px;
-      border-radius: 25px;
-      border: none;
-      cursor: pointer;
-      transition: 0.2s;
-      position: absolute;
-    }
-
-    #yesBtn {
-      background-color: #ff4d88;
-      color: white;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    #noBtn {
-      background-color: #ddd;
-      color: #333;
-      top: 60px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    #message {
-      margin-top: 20px;
-      font-size: 18px;
-      color: #ff4d88;
-      display: none;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="card">
-    <h1>Shall we go to ISKCON Temple? 🛕✨</h1>
-
-    <div class="buttons">
-      <button id="yesBtn">Yes 💖</button>
-      <button id="noBtn">No 😅</button>
-    </div>
-
-    <div id="message">
-      Yayyy! 😍<br>
-      See you at ISKCON 🛕💫
-    </div>
-  </div>
-
-  <script>
-  const noBtn = document.getElementById("noBtn");
-  const yesBtn = document.getElementById("yesBtn");
-  const message = document.getElementById("message");
-
-  let moveCount = 0;
-
-  function moveNoButton() {
-    const maxX = 140;
-    const maxY = 60;
-
-    const x = Math.random() * maxX - maxX / 2;
-    const y = Math.random() * maxY - maxY / 2;
-
-    noBtn.style.left = "50%";
-    noBtn.style.top = "60px";
-    noBtn.style.transform = translate(${x}px, ${y}px);
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffe6f0, #fff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
   }
 
-  // For desktop
-  noBtn.addEventListener("mouseover", moveNoButton);
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    text-align: center;
+    width: 300px;
+  }
 
-  // For mobile
-  noBtn.addEventListener("touchstart", (e) => {
+  h2 {
+    margin-bottom: 30px;
+  }
+
+  .btn-area {
+    position: relative;
+    height: 150px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+
+  #yesBtn {
+    background: #ff4d88;
+    color: white;
+  }
+
+  #noBtn {
+    background: #ddd;
+    position: absolute;
+    top: 70px;
+    left: 100px;
+  }
+
+  #msg {
+    display: none;
+    margin-top: 20px;
+    font-size: 18px;
+    color: #ff4d88;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Shall we go to ISKCON Temple? 🛕✨</h2>
+
+  <div class="btn-area">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😅</button>
+  </div>
+
+  <div id="msg">
+    Yayyy! 😍 <br> See you at ISKCON 🛕
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const msg = document.getElementById("msg");
+
+  function moveNo() {
+    const x = Math.random() * 180;
+    const y = Math.random() * 80;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  // Desktop
+  noBtn.addEventListener("mouseenter", moveNo);
+
+  // Mobile
+  noBtn.addEventListener("touchstart", function(e) {
     e.preventDefault();
-    moveNoButton();
+    moveNo();
   });
 
-  yesBtn.addEventListener("click", () => {
-    message.style.display = "block";
+  yesBtn.addEventListener("click", function() {
+    msg.style.display = "block";
     yesBtn.style.display = "none";
     noBtn.style.display = "none";
   });
